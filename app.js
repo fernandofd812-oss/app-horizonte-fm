@@ -33,6 +33,7 @@
   const logo = document.querySelector("#station-logo");
   const logoFallback = document.querySelector("#logo-fallback");
   const whatsappButton = document.querySelector("#whatsapp-button");
+  const whatsappLabel = document.querySelector("#whatsapp-label");
   const installButton = document.querySelector("#install-button");
   const installLabel = document.querySelector("#install-label");
 
@@ -122,6 +123,7 @@
   scheduleTabs.setAttribute("aria-label", getText("diasProgramacao", "Dias da programação"));
   scheduleFootnote.textContent = getText("horarioLocal", "Os horários seguem a hora local do dispositivo.");
   installLabel.textContent = getText("botaoInstalar", "Instalar App no Celular");
+  whatsappLabel.textContent = getText("botaoWhatsapp", "Pedir Música no WhatsApp");
   logo.alt = getText("ariaLogo", "Logo da rádio");
   volume.setAttribute("aria-label", getText("ariaVolume", "Volume"));
   whatsappButton.setAttribute("aria-label", getText("ariaWhatsapp", "Fale com a rádio pelo WhatsApp"));

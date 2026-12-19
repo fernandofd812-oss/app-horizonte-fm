@@ -189,7 +189,7 @@ h1 { margin: 0; font-family: var(--font-principal); font-size: var(--title-size)
 
 .play-button:hover { filter: brightness(1.07); box-shadow: 0 10px 35px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 1px rgba(255,255,255,.5); }
 .play-button:active { transform: scale(.985); }
-.play-button:focus-visible, .install-button:focus-visible, .floating-button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+.play-button:focus-visible, .install-button:focus-visible, .whatsapp-button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
 .play-button svg { width: 21px; height: 21px; fill: currentColor; }
 .pause-icon, .is-playing .play-icon { display: none; }
 .is-playing .pause-icon { display: block; }
@@ -204,22 +204,30 @@ h1 { margin: 0; font-family: var(--font-principal); font-size: var(--title-size)
 .footer-note { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 19px; color: #747e89; font-size: 11px; }
 .footer-mark { color: var(--accent); font-size: 7px; text-shadow: 0 0 9px var(--accent); }
 
-.floating-button {
-  position: fixed;
-  z-index: 3;
-  display: grid;
-  width: 54px;
-  height: 54px;
-  place-items: center;
-  border: 1px solid rgba(255,255,255,.23);
-  border-radius: 50%;
-  box-shadow: 0 8px 24px rgba(0,0,0,.4);
-  transition: transform .2s;
+.whatsapp-button {
+  display: flex;
+  width: 100%;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 14px;
+  background: #25D366;
+  box-shadow: 0 8px 24px rgba(37,211,102,.2);
+  color: #08351d;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  transition: filter .2s, transform .2s;
 }
-.floating-button:hover { transform: translateY(-3px); }
-.whatsapp-button { right: 22px; bottom: 24px; background: #20c56b; color: white; }
-.installation-available .whatsapp-button { bottom: 84px; }
-.whatsapp-button svg { width: 25px; height: 25px; fill: currentColor; }
+.whatsapp-button:hover { filter: brightness(1.05); }
+.whatsapp-button:active { transform: scale(.985); }
+.whatsapp-button svg { width: 24px; height: 24px; flex: 0 0 auto; fill: currentColor; }
 [hidden] { display: none !important; }
 
 .install-button {
@@ -286,7 +294,6 @@ h1 { margin: 0; font-family: var(--font-principal); font-size: var(--title-size)
   .schedule-time { font-size: 10px; }
   .signal-label { font-size: 8px; }
   .install-button { bottom: max(16px, env(safe-area-inset-bottom)); }
-  .whatsapp-button { right: 16px; bottom: max(17px, env(safe-area-inset-bottom)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
