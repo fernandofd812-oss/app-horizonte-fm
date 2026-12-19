@@ -168,6 +168,21 @@ h1 { margin: 0; font-family: var(--font-principal); font-size: var(--title-size)
 .schedule-button .schedule-chevron { width: 14px; height: 14px; margin-left: auto; margin-right: 14px; }
 .schedule-button > svg:first-child { margin-left: auto; }
 
+.autoplay-hint {
+  margin: 0 0 10px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  animation: autoplay-hint-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes autoplay-hint-pulse {
+  0%, 100% { opacity: .62; }
+  50% { opacity: 1; }
+}
+
 .play-button {
   display: flex;
   width: 100%;

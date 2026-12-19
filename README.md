@@ -16,7 +16,7 @@ Edite `config.js` para personalizar o app:
 
 Edite `programacao` em `config.js` para ajustar os blocos por dia (`0` domingo, `1` a `5` dias úteis e `6` sábado). O player seleciona o programa usando a hora local do dispositivo; o botão **Ver Programação** mostra a grade semanal.
 
-O player tenta iniciar a transmissão automaticamente. Se o navegador bloquear o autoplay, o primeiro toque ou clique em qualquer área inicia o áudio. A programação usa o horário local do dispositivo. O service worker busca `index.html`, `config.js`, `styles.css` e `app.js` pela rede a cada abertura, incluindo `config.js` com um parâmetro de versão, e mantém cache como fallback offline.
+O player tenta iniciar a transmissão automaticamente. Se o navegador bloquear o autoplay, um aviso pulsante aparece acima do botão Play; o primeiro toque ou clique em qualquer área inicia o áudio e remove o aviso quando a reprodução começa. A programação usa o horário local do dispositivo. O service worker busca `index.html`, `config.js`, `styles.css` e `app.js` pela rede a cada abertura, incluindo `config.js` com um parâmetro de versão, e mantém cache como fallback offline.
 
 ## Executar
 

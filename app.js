@@ -29,6 +29,7 @@
   const scheduleFootnote = document.querySelector("#schedule-footnote");
   const scheduleTabs = document.querySelector("#schedule-tabs");
   const scheduleList = document.querySelector("#schedule-list");
+  const autoplayHint = document.querySelector("#autoplay-hint");
   const volumeLabel = document.querySelector("#volume-label");
   const logo = document.querySelector("#station-logo");
   const logoFallback = document.querySelector("#logo-fallback");
@@ -40,6 +41,8 @@
   let playbackWanted = false;
   let autoplayPending = false;
   let autoplayGestureArmed = false;
+  let autoplayGestureStartedOnPlay = false;
+  let autoplayGestureTimestamp = 0;
   let reconnectTimer;
   let reconnectAttempts = 0;
   let installPrompt;
@@ -304,16 +307,20 @@
   });
 
   function disarmAutoplayGesture() {
-    document.removeEventListener("pointerdown", startFromFirstInteraction, true);
-    document.removeEventListener("touchstart", startFromFirstInteraction, true);
+    if (!autoplayGestureArmed) return;
+    for (const eventName of ["touchstart", "touchend", "pointerdown", "click"]) {
+      document.removeEventListener(eventName, startFromFirstInteraction, true);
+    }
     autoplayGestureArmed = false;
   }
 
   function startFromFirstInteraction(event) {
-    disarmAutoplayGesture();
     if (!autoplayPending) return;
+    disarmAutoplayGesture();
     autoplayPending = false;
-    if (!playButton.contains(event.target)) startPlayback();
+    autoplayGestureStartedOnPlay = playButton.contains(event.target);
+    autoplayGestureTimestamp = event.timeStamp;
+    startPlayback();
   }
 
   function armAutoplayGesture() {
@@ -321,8 +328,11 @@
     autoplayPending = true;
     autoplayGestureArmed = true;
     const options = { capture: true, passive: true, once: true };
-    document.addEventListener("pointerdown", startFromFirstInteraction, options);
-    document.addEventListener("touchstart", startFromFirstInteraction, options);
+    for (const eventName of ["touchstart", "touchend", "pointerdown", "click"]) {
+      document.addEventListener(eventName, startFromFirstInteraction, options);
+    }
+    autoplayHint.textContent = getText("avisoAutoplay", "Toque em qualquer lugar da tela para iniciar o áudio ao vivo");
+    autoplayHint.hidden = false;
   }
 
   function setPlaying(playing) {
@@ -356,13 +366,14 @@
       await audio.play();
       autoplayPending = false;
       disarmAutoplayGesture();
+      autoplayHint.hidden = true;
       setStatus(getText("statusConectado", "Conectado • transmissão ao vivo"));
     } catch (error) {
       setPlaying(false);
       if (error.name === "NotAllowedError") {
         playbackWanted = false;
         armAutoplayGesture();
-        setStatus(getText("statusToque", "Toque em qualquer lugar para começar a ouvir."));
+        setStatus(getText("statusToque", "Autoplay bloqueado pelo navegador."));
       } else {
         setStatus(getText("statusErroStream", "Não foi possível iniciar a transmissão. Tentando novamente..."));
         scheduleReconnect();
@@ -384,7 +395,13 @@
     setStatus(getText("statusReconectando", "Conexão instável • reconectando..."));
   }
 
-  playButton.addEventListener("click", () => {
+  playButton.addEventListener("click", event => {
+    if (autoplayGestureStartedOnPlay) {
+      const elapsed = event.timeStamp - autoplayGestureTimestamp;
+      const sameGesture = elapsed === 0 || (event.detail > 0 && elapsed > 0 && elapsed < 1000);
+      autoplayGestureStartedOnPlay = false;
+      if (sameGesture) return;
+    }
     if (autoplayPending) {
       autoplayPending = false;
       disarmAutoplayGesture();
@@ -410,6 +427,7 @@
     reconnectAttempts = 0;
     autoplayPending = false;
     disarmAutoplayGesture();
+    autoplayHint.hidden = true;
     setPlaying(true);
     setStatus(getText("statusConectado", "Conectado • transmissão ao vivo"));
   });
@@ -519,7 +537,6 @@
     setStatus(getText("statusConfigurarStream", "Configure o endereço HTTPS do streaming em config.js."));
   } else {
     setStatus(getText("statusPreparando", "Preparando a transmissão..."));
-    armAutoplayGesture();
     startPlayback();
   }
   pollMetadata();
