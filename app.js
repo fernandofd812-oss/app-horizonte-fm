@@ -394,7 +394,7 @@
       if (error.name === "NotAllowedError") {
         playbackWanted = false;
         armAutoplayGesture();
-        setStatus(getText("statusToque", "Autoplay bloqueado pelo navegador."));
+        setStatus(getText("statusToque", "Toque na tela ou em Ouvir Agora para sintonizar."));
       } else {
         setStatus(getText("statusErroStream", "Não foi possível iniciar a transmissão. Tentando novamente..."));
         scheduleReconnect();

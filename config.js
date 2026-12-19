@@ -54,7 +54,7 @@ window.RADIO_CONFIG = {
     ariaWhatsapp: "Pedir Música no WhatsApp",
     statusConectado: "Conectado • transmissão ao vivo",
     statusPausada: "Rádio pausada.",
-    statusToque: "Autoplay bloqueado pelo navegador.",
+    statusToque: "Toque na tela ou em Ouvir Agora para sintonizar.",
     statusConfigurarStream: "Configure o endereço HTTPS do streaming em config.js.",
     statusPreparando: "Preparando a transmissão...",
     statusCarregando: "Carregando transmissão...",
