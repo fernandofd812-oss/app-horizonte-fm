@@ -1,4 +1,4 @@
-const CACHE_NAME = "horizonte-fm-v4";
+const CACHE_NAME = "horizonte-fm-v5";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -71,7 +71,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key.startsWith("horizonte-fm-") && key !== CACHE_NAME).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -79,7 +79,15 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== "GET" || url.origin !== self.location.origin || request.headers.has("range")) return;
+  const accept = request.headers.get("accept") || "";
+  if (
+    request.method !== "GET" ||
+    url.origin !== self.location.origin ||
+    url.port === "8612" ||
+    request.destination === "audio" ||
+    request.headers.has("range") ||
+    accept.toLowerCase().includes("audio/mpeg")
+  ) return;
 
   const shellRequest = APP_SHELL.some(path => new URL(path, self.registration.scope).href === url.href);
   const shouldUseNetworkFirst = request.mode === "navigate" || NETWORK_FIRST_URLS.has(url.href);

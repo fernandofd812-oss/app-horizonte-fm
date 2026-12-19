@@ -47,6 +47,7 @@
   let reconnectAttempts = 0;
   let installPrompt;
   let currentTrack = "";
+  let streamRequestSequence = 0;
 
   const uiText = config.textos && typeof config.textos === "object" ? config.textos : {};
   const streamUrl = typeof config.streamUrl === "string" ? config.streamUrl.trim() : "";
@@ -342,6 +343,23 @@
     playLabel.textContent = playing ? getText("botaoPause", "PAUSAR") : getText("botaoPlay", "OUVIR AGORA");
   }
 
+  function getFreshStreamUrl() {
+    const url = new URL(streamUrl);
+    url.searchParams.set("t", `${Date.now()}-${++streamRequestSequence}`);
+    return url.href;
+  }
+
+  function stopPlayback() {
+    playbackWanted = false;
+    autoplayPending = false;
+    disarmAutoplayGesture();
+    clearTimeout(reconnectTimer);
+    reconnectTimer = undefined;
+    audio.pause();
+    audio.src = "";
+    audio.load();
+  }
+
   function updateMediaSession() {
     if (!("mediaSession" in navigator) || typeof window.MediaMetadata !== "function") return;
     navigator.mediaSession.metadata = new window.MediaMetadata({
@@ -361,14 +379,17 @@
 
     playbackWanted = true;
     clearTimeout(reconnectTimer);
-    if (!audio.src) audio.src = streamUrl;
     try {
+      audio.src = getFreshStreamUrl();
+      audio.load();
       await audio.play();
+      if (!playbackWanted) return;
       autoplayPending = false;
       disarmAutoplayGesture();
       autoplayHint.hidden = true;
       setStatus(getText("statusConectado", "Conectado • transmissão ao vivo"));
     } catch (error) {
+      if (!playbackWanted) return;
       setPlaying(false);
       if (error.name === "NotAllowedError") {
         playbackWanted = false;
@@ -388,8 +409,6 @@
     reconnectTimer = window.setTimeout(() => {
       reconnectTimer = undefined;
       if (!playbackWanted) return;
-      audio.src = streamUrl;
-      audio.load();
       startPlayback();
     }, delay);
     setStatus(getText("statusReconectando", "Conexão instável • reconectando..."));
@@ -407,10 +426,7 @@
       disarmAutoplayGesture();
     }
     if (playbackWanted && !audio.paused) {
-      playbackWanted = false;
-      autoplayPending = false;
-      clearTimeout(reconnectTimer);
-      audio.pause();
+      stopPlayback();
       setStatus(getText("statusPausada", "Rádio pausada."));
       return;
     }
@@ -477,13 +493,7 @@
   if ("mediaSession" in navigator) {
     for (const [action, handler] of [
       ["play", () => startPlayback()],
-      ["pause", () => {
-        playbackWanted = false;
-        autoplayPending = false;
-        disarmAutoplayGesture();
-        clearTimeout(reconnectTimer);
-        audio.pause();
-      }]
+      ["pause", () => stopPlayback()]
     ]) {
       try {
         navigator.mediaSession.setActionHandler(action, handler);
