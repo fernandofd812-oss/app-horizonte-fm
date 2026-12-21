@@ -1,4 +1,16 @@
-const programacaoSegundaASexta = [
+const programacaoSegunda = [
+  { inicio: "00:00", fim: "06:00", programa: "Madrugada 101", descricao: "Seleção Musical • Nando Santos" },
+  { inicio: "06:00", fim: "09:00", programa: "Morada Campeira", descricao: "Tradição e Cultura Gaúcha" },
+  { inicio: "09:00", fim: "12:00", programa: "Giro da Manhã", descricao: "Com Nando Santos" },
+  { inicio: "12:00", fim: "14:00", programa: "Retrô", descricao: "Com Nando Santos" },
+  { inicio: "14:00", fim: "16:00", programa: "Agito 101", descricao: "Com Nando Santos" },
+  { inicio: "16:00", fim: "18:00", programa: "Super Show da Tarde", descricao: "Com Roberto Gomes" },
+  { inicio: "18:00", fim: "21:00", programa: "Fogo de Chão", descricao: "Com Júlio Brum" },
+  { inicio: "21:00", fim: "22:00", programa: "Viva a Noite", descricao: "Com Nando Santos" },
+  { inicio: "22:00", fim: "00:00", programa: "Detonando os Corações", descricao: "Com Luciana Soares" }
+];
+
+const programacaoTercaASexta = [
   { inicio: "00:00", fim: "02:00", programa: "Detonando os Corações", descricao: "Com Luciana Soares" },
   { inicio: "02:00", fim: "06:00", programa: "Madrugada 101", descricao: "Seleção Musical • Nando Santos" },
   { inicio: "06:00", fim: "09:00", programa: "Morada Campeira", descricao: "Tradição e Cultura Gaúcha" },
@@ -17,8 +29,8 @@ window.RADIO_CONFIG = {
   nomeRadio: "Horizonte FM 101.9",
   slogan: "Música e companhia, ao vivo.",
   rodape: "Feito para ouvir. Onde você estiver.",
-  streamUrl: "https://server12.srvsh.com.br:8612/;",
-  metadataUrl: "https://server12.srvsh.com.br:8612/stats?json=1",
+  streamUrl: "https://srvsh.com.br;",
+  metadataUrl: "https://srvsh.com.br",
   metadataField: "songtitle",
   whatsapp: "5555984260055",
   whatsappMessage: "Olá! Estou ouvindo a rádio pelo aplicativo.",
@@ -87,13 +99,14 @@ window.RADIO_CONFIG = {
       { inicio: "14:00", fim: "18:00", programa: "Caldeirão Musical", descricao: "Com Nando Santos" },
       { inicio: "18:00", fim: "00:00", programa: "Toca Tudo", descricao: "Com Roberto Gomes" }
     ],
-    1: programacaoSegundaASexta,
-    2: programacaoSegundaASexta,
-    3: programacaoSegundaASexta,
-    4: programacaoSegundaASexta,
-    5: programacaoSegundaASexta,
+    1: programacaoSegunda,
+    2: programacaoTercaASexta,
+    3: programacaoTercaASexta,
+    4: programacaoTercaASexta,
+    5: programacaoTercaASexta,
     6: [
-      { inicio: "00:00", fim: "06:00", programa: "Madrugada 101", descricao: "Seleção Musical • Nando Santos" },
+      { inicio: "00:00", fim: "02:00", programa: "Detonando os Corações", descricao: "Com Luciana Soares" },
+      { inicio: "02:00", fim: "06:00", programa: "Madrugada 101", descricao: "Seleção Musical • Nando Santos" },
       { inicio: "06:00", fim: "09:00", programa: "Morada Campeira", descricao: "Tradição e Cultura Gaúcha" },
       { inicio: "09:00", fim: "12:00", programa: "Giro da Manhã", descricao: "Com Nando Santos" },
       { inicio: "12:00", fim: "14:00", programa: "Retrô", descricao: "Com Nando Santos" },
