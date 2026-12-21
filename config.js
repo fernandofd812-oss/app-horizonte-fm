@@ -1,13 +1,14 @@
 const programacaoSegundaASexta = [
-  { inicio: "00:00", fim: "05:00", programa: "Madrugada Horizonte", descricao: "Seleção Musical" },
-  { inicio: "05:00", fim: "07:00", programa: "Amanhecer na Querência", descricao: "Música Gaúcha e Nativista" },
-  { inicio: "07:00", fim: "09:00", programa: "Jornal da Horizonte", descricao: "Notícias de Uruguaiana e Região" },
-  { inicio: "09:00", fim: "12:00", programa: "Manhã Total 101.9", descricao: "Ao Vivo" },
-  { inicio: "12:00", fim: "13:00", programa: "Horizonte Notícias", descricao: "Informativo do Meio-Dia" },
-  { inicio: "13:00", fim: "17:00", programa: "Tarde Sucesso", descricao: "Os Maiores Sucessos" },
-  { inicio: "17:00", fim: "19:00", programa: "Hora do Chimarrão", descricao: "Especial Regional" },
-  { inicio: "19:00", fim: "20:00", programa: "Voz do Brasil / Informativo", descricao: "Rede Nacional" },
-  { inicio: "20:00", fim: "00:00", programa: "Noite Especial Horizonte", descricao: "Românticas e Clássicos" }
+  { inicio: "00:00", fim: "02:00", programa: "Detonando os Corações", descricao: "Com Luciana Soares" },
+  { inicio: "02:00", fim: "06:00", programa: "Madrugada 101", descricao: "Seleção Musical • Nando Santos" },
+  { inicio: "06:00", fim: "09:00", programa: "Morada Campeira", descricao: "Tradição e Cultura Gaúcha" },
+  { inicio: "09:00", fim: "12:00", programa: "Giro da Manhã", descricao: "Com Nando Santos" },
+  { inicio: "12:00", fim: "14:00", programa: "Retrô", descricao: "Com Nando Santos" },
+  { inicio: "14:00", fim: "16:00", programa: "Agito 101", descricao: "Com Nando Santos" },
+  { inicio: "16:00", fim: "18:00", programa: "Super Show da Tarde", descricao: "Com Roberto Gomes" },
+  { inicio: "18:00", fim: "21:00", programa: "Fogo de Chão", descricao: "Com Júlio Brum" },
+  { inicio: "21:00", fim: "22:00", programa: "Viva a Noite", descricao: "Com Nando Santos" },
+  { inicio: "22:00", fim: "00:00", programa: "Detonando os Corações", descricao: "Com Luciana Soares" }
 ];
 
 window.RADIO_CONFIG = {
@@ -39,51 +40,52 @@ window.RADIO_CONFIG = {
     botaoPause: "PAUSAR",
     botaoTocarAria: "Tocar rádio",
     botaoPausarAria: "Pausar rádio",
-    avisoAutoplay: "Toque em qualquer lugar da tela para iniciar o áudio ao vivo",
+    avisoReproducaoAutomatica: "Toque em qualquer lugar da tela para iniciar o áudio ao vivo",
     volume: "VOLUME",
     botaoProgramacao: "Ver Programação",
     tituloProgramacao: "Programação semanal",
     fecharProgramacao: "Fechar programação",
     diasProgramacao: "Dias da programação",
     horarioLocal: "Os horários seguem a hora local do dispositivo.",
-    botaoInstalar: "Instalar App no Celular",
-    ariaPlayer: "Player da rádio",
-    ariaLogo: "Logo da rádio",
+    botaoInstalar: "Instalar aplicativo no celular",
+    ariaPlayer: "Reprodutor de rádio",
+    ariaLogo: "Logotipo da rádio",
     ariaVolume: "Volume",
     botaoWhatsapp: "Pedir Música no WhatsApp",
     ariaWhatsapp: "Pedir Música no WhatsApp",
     statusConectado: "Conectado • transmissão ao vivo",
     statusPausada: "Rádio pausada.",
-    statusToque: "Toque na tela ou em Ouvir Agora para sintonizar.",
-    statusConfigurarStream: "Configure o endereço HTTPS do streaming em config.js.",
+    toqueDeStatus: "Toque na tela ou em Ouvir Agora para sintonizar.",
+    statusConfigurStream: "Configure o endereço HTTPS do streaming em config.js.",
     statusPreparando: "Preparando a transmissão...",
     statusCarregando: "Carregando transmissão...",
     statusReconectando: "Conexão instável • reconectando...",
     statusErroStream: "Não foi possível iniciar a transmissão. Tentando novamente...",
     programaIndisponivel: "Programação indisponível",
-    descricaoIndisponivel: "Confira a grade semanal.",
+    descricaoIndisponivel: "Confira uma nota semanal.",
     diaIndisponivel: "Programação indisponível para este dia.",
     nomeProgramaFallback: "Programa",
     programaAoVivo: "Programa ao vivo",
     aoVivo: "Ao vivo",
     albumMediaSession: "Rádio online",
     horarioFallback: "--:--",
-    diasSemana: {
-      0: { nome: "Domingo", curto: "DOM" },
-      1: { nome: "Segunda-feira", curto: "SEG" },
-      2: { nome: "Terça-feira", curto: "TER" },
-      3: { nome: "Quarta-feira", curto: "QUA" },
-      4: { nome: "Quinta-feira", curto: "QUI" },
-      5: { nome: "Sexta-feira", curto: "SEX" },
-      6: { nome: "Sábado", curto: "SÁB" }
-    }
+    diasSemana: [
+      { nome: "Domingo", curto: "DOM" },
+      { nome: "Segunda-feira", curto: "SEG" },
+      { nome: "Terça-feira", curto: "TER" },
+      { nome: "Quarta-feira", curto: "QUA" },
+      { nome: "Quinta-feira", curto: "QUI" },
+      { nome: "Sexta-feira", curto: "SEX" },
+      { nome: "Sábado", curto: "SÁB" }
+    ]
   },
   programacao: {
     0: [
-      { inicio: "00:00", fim: "08:00", programa: "Madrugada Horizonte", descricao: "Seleção Musical" },
-      { inicio: "08:00", fim: "12:00", programa: "Domingo na Querência", descricao: "Especial Nativista" },
-      { inicio: "12:00", fim: "18:00", programa: "Tarde de Domingo", descricao: "As Mais Pedidas" },
-      { inicio: "18:00", fim: "00:00", programa: "Clássicos da Horizonte", descricao: "Flashback e Sucessos" }
+      { inicio: "00:00", fim: "06:00", programa: "Madrugada 101", descricao: "Seleção Musical • Nando Santos" },
+      { inicio: "06:00", fim: "08:00", programa: "Morada Campeira", descricao: "Tradição e Cultura Gaúcha" },
+      { inicio: "08:00", fim: "14:00", programa: "Pampa e Sertão", descricao: "Com Júlio Brum" },
+      { inicio: "14:00", fim: "18:00", programa: "Caldeirão Musical", descricao: "Com Nando Santos" },
+      { inicio: "18:00", fim: "00:00", programa: "Toca Tudo", descricao: "Com Roberto Gomes" }
     ],
     1: programacaoSegundaASexta,
     2: programacaoSegundaASexta,
@@ -91,10 +93,13 @@ window.RADIO_CONFIG = {
     4: programacaoSegundaASexta,
     5: programacaoSegundaASexta,
     6: [
-      { inicio: "00:00", fim: "07:00", programa: "Madrugada Horizonte", descricao: "Seleção Musical" },
-      { inicio: "07:00", fim: "12:00", programa: "Sábado Campeiro", descricao: "Tradição e Cultura Gaúcha" },
-      { inicio: "12:00", fim: "18:00", programa: "Fim de Semana 101.9", descricao: "Ao Vivo" },
-      { inicio: "18:00", fim: "00:00", programa: "Balada Horizonte", descricao: "Sucessos para Curtir" }
+      { inicio: "00:00", fim: "06:00", programa: "Madrugada 101", descricao: "Seleção Musical • Nando Santos" },
+      { inicio: "06:00", fim: "09:00", programa: "Morada Campeira", descricao: "Tradição e Cultura Gaúcha" },
+      { inicio: "09:00", fim: "12:00", programa: "Giro da Manhã", descricao: "Com Nando Santos" },
+      { inicio: "12:00", fim: "14:00", programa: "Retrô", descricao: "Com Nando Santos" },
+      { inicio: "14:00", fim: "16:00", programa: "Tempo Saudade", descricao: "Com Carlos Correa" },
+      { inicio: "16:00", fim: "20:00", programa: "Detonando os Corações", descricao: "Com Luciana Soares" },
+      { inicio: "20:00", fim: "00:00", programa: "Noites com JB", descricao: "Com Júlio Brum" }
     ]
   }
 };
