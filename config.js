@@ -29,9 +29,8 @@ window.RADIO_CONFIG = {
   nomeRadio: "Horizonte FM 101.9",
   slogan: "Música e companhia, ao vivo.",
   rodape: "Feito para ouvir. Onde você estiver.",
-  streamUrl: "https://" + "https://srvsh.com.br" + ":8612/;",
-  metadataUrl: "https://" + "https://srvsh.com.br" + ":8612/stats?json=1",
-
+  streamUrl: "https://" + "server12" + ".srvsh.com.br:8612/;",
+  metadataUrl: "https://" + "server12" + ".srvsh.com.br:8612/stats?json=1",
   metadataField: "songtitle",
   whatsapp: "5555984260055",
   whatsappMessage: "Olá! Estou ouvindo a rádio pelo aplicativo.",
